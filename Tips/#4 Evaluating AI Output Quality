@@ -1,0 +1,42 @@
+# How to Evaluate AI Output Quality (Before You Trust It)
+
+The most dangerous thing about AI is not that it's wrong — it's that it's *confidently* wrong. Evaluating output before you act on it is a skill, and like any skill, it improves with practice.
+
+### The SIFT Test (adapted for AI)
+
+Before using any AI-generated answer, run it through four quick checks:
+
+1. **Source** — Did the AI cite a specific, verifiable source? "Studies show..." is not a source. A named paper, article, or dataset is.
+2. **Investigate** — Can you independently verify the key claim in 60 seconds? Wikipedia, a quick search, or a domain expert can often confirm or refute it.
+3. **Find better coverage** — Is there a more authoritative source on this topic? AI often pulls from the most common (not the best) information it was trained on.
+4. **Trace claims** — For anything important, follow the chain. If the AI says "X causes Y," ask: what is the mechanism? Who proved it? When?
+
+### Red Flags in AI Output
+
+| Signal | What It Often Means |
+|---|---|
+| Very specific numbers (e.g., "72.4% of users...") | Often hallucinated — always verify |
+| "According to recent studies..." | No source = treat as unverified opinion |
+| Perfectly structured lists | The AI is pattern-matching, not reasoning |
+| Agrees with everything you say | Sycophancy mode — push back and see if it folds |
+| No caveats on a complex topic | Oversimplification |
+
+### A Practical Evaluation Workflow
+
+1. **Ask for confidence**: "How confident are you in this, and where could you be wrong?"
+2. **Steelman the opposite**: "Give me the strongest argument against what you just said."
+3. **Request a source**: "What specific source supports this claim?"
+4. **Change one premise**: Slightly alter a fact in your follow-up. If the AI agrees with both contradictory versions, it's telling you what you want to hear.
+
+### Build Your Own Eval Set
+
+Keep a running `mistakes.md` file (the Mistake Museum from this project). Every time the AI gets something wrong:
+- Log the prompt
+- Log the incorrect output
+- Log what the correct answer was and how you found it
+
+Over weeks, patterns emerge. You'll learn which topics and prompt styles produce the most hallucinations — and you'll get faster at catching them.
+
+### The Bottom Line
+
+AI output is a first draft, not a final answer. Treat it like a smart colleague who sometimes confabulates — useful, worth listening to, but never the last word.
