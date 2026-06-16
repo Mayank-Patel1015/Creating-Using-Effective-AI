@@ -1,0 +1,45 @@
+# Prompt Chaining: Get Better Results by Breaking Problems Down
+
+One of the most powerful techniques for using AI effectively is **prompt chaining** — splitting a complex task into a sequence of smaller prompts where each output feeds into the next.
+
+### Why Single-Shot Prompts Fall Short
+
+When you dump a complex question into one prompt, the AI has to juggle too many things at once: understanding the problem, planning an approach, generating content, and formatting output. The result is often shallow or inconsistent.
+
+Prompt chaining forces the AI to do one thing well at a time — and lets you review and steer at each step.
+
+### The Basic Pattern
+
+1. **Step 1 — Decompose**: Ask the AI to break the problem into sub-problems.
+   > "I want to write a business plan for a local coffee shop. List the 5 key sections I need to cover."
+
+2. **Step 2 — Draft one section**: Take one sub-problem and go deep.
+   > "Now write just the Market Analysis section. Be specific about demographics and competitor gaps."
+
+3. **Step 3 — Critique**: Feed the output back as input.
+   > "Here is the Market Analysis you wrote: [paste]. What assumptions are unsupported? What data would strengthen this?"
+
+4. **Step 4 — Refine**: Rewrite with the critique in hand.
+   > "Now rewrite the section addressing those weaknesses."
+
+### Real-World Example
+
+**Goal**: Write a compelling LinkedIn post about a career change.
+
+- Prompt 1: "Give me 5 angles I could take for a LinkedIn post about switching from finance to software engineering."
+- Prompt 2: "Expand angle #3 (the 'skills transfer' angle) into a 150-word draft."
+- Prompt 3: "What's weak or cliché about this draft? [paste draft]"
+- Prompt 4: "Rewrite it, cutting the clichés and making the opening sentence stop the scroll."
+
+The final post is dramatically sharper than anything a single prompt would have produced.
+
+### When to Use It
+
+- Any task with more than one moving part
+- When you need to evaluate and approve intermediate work
+- When the AI keeps going off-track in long conversations
+- Creative work where tone, structure, and content each need separate attention
+
+### The Rule of Thumb
+
+If your prompt contains the word "and" more than twice, it's a candidate for chaining.
