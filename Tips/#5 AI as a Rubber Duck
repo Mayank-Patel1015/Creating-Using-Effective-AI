@@ -1,0 +1,44 @@
+# Using AI as a Rubber Duck (Think Out Loud, Don't Just Ask)
+
+Programmers have long used "rubber duck debugging" — explaining a problem to an inanimate object forces you to articulate it precisely, and that act of articulation often reveals the solution before the duck says a word. AI is the best rubber duck ever built.
+
+### The Key Shift
+
+Most people use AI as a search engine: they ask, it answers. That's fine for facts. But for *thinking* — for decisions, designs, strategies, or problems you don't fully understand yet — the better move is to think *at* the AI, not ask it to think for you.
+
+### How It Works
+
+1. **Narrate the problem, not the question.**
+   Instead of: "What's the best way to structure a database for a multi-tenant SaaS app?"
+   Try: "I'm building a multi-tenant SaaS app. I'm trying to decide between shared tables with a tenant_id column vs. separate schemas per tenant. Here's my thinking so far: [your reasoning]. Poke holes in it."
+
+2. **Let the AI ask YOU questions.**
+   Start with: "I'm trying to solve X. Instead of giving me the answer, ask me the questions I need to answer first."
+   The AI becomes a Socratic interviewer. Your answers clarify your own thinking.
+
+3. **Say your assumptions out loud.**
+   "I'm assuming X because Y. Is that assumption load-bearing? What happens if it's wrong?"
+   Often the AI identifies that your assumption is the actual problem.
+
+4. **Use it to write your first draft of reasoning.**
+   Stuck on a hard decision? Write: "Help me think through [decision]. I value [criteria]. Here are my options: [list]. Don't tell me what to do — help me see what I'm missing."
+
+### Real-World Example
+
+**Situation**: You're deciding whether to quit your job and freelance.
+
+- Bad prompt: "Should I quit my job and freelance?"
+  AI will give you a balanced pros/cons list that tells you nothing.
+
+- Good prompt: "I'm considering going freelance. I have 6 months of savings, 2 potential clients, and a fear of inconsistent income. My current job pays well but I'm bored and capped at this salary. I think the risk is manageable because X. Challenge that reasoning."
+  The AI now engages with *your* specific situation, stress-tests *your* logic, and surfaces things *you* haven't considered.
+
+### Why This Makes You Smarter
+
+When you force yourself to articulate a problem clearly enough for an AI to engage with, you often solve it in the process. The AI's response is a bonus — the real work happened when you wrote the prompt.
+
+This is the difference between outsourcing your thinking and augmenting it.
+
+### The Test
+
+If you can't explain your problem in 3–4 sentences of context, you don't understand it well enough to ask for help yet. Write those sentences first. The act of writing them is the first step to solving the problem.
