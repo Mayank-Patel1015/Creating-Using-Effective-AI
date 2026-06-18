@@ -1,0 +1,82 @@
+# Tip #6: Context Window Management
+
+## The Problem
+
+Every AI conversation has a memory limit — the "context window." When a conversation grows long, the AI starts forgetting earlier parts. Most people discover this the hard way: a long research session suddenly produces contradictory advice, or the AI seems to forget what you agreed on 30 messages ago.
+
+Understanding the context window turns you from a passive user into a skilled operator.
+
+---
+
+## What Is the Context Window?
+
+Think of it as a sliding notepad. The AI can only "see" text that fits on the notepad. Old messages fall off the top as new ones are added. When a message disappears from the window, the AI has no memory of it — even if you reference it.
+
+Typical limits:
+- **Phi-3 Mini (local)**: ~4,000–8,000 tokens (~3,000–6,000 words)
+- **Llama 3 (local)**: ~8,000 tokens
+- **Cloud models**: 32K–200K tokens (but you pay per token)
+
+A rough rule: 750 words ≈ 1,000 tokens.
+
+---
+
+## Practical Strategies
+
+### 1. Summarise Before You Forget
+Every 10–15 exchanges, paste this prompt:
+
+> "Summarise the key decisions, facts, and open questions from our conversation so far in bullet form."
+
+Then paste that summary at the start of a new session. You've effectively extended memory to zero cost.
+
+### 2. Front-Load Critical Context
+The AI weighs recent tokens more heavily. Put the most important constraints **at the end** of your system prompt or most recent message, not the beginning.
+
+Bad:
+> "You are an expert historian. [200 words of context] Answer only in bullet points."
+
+Better:
+> "You are an expert historian. [200 words of context] **Rule: Answer only in bullet points. Never use prose.**"
+
+### 3. Use a "State File" Pattern
+For long projects, maintain a `context.md` file locally. At the start of each session, paste it in:
+
+```
+Project: AI Literacy Coach
+Current task: Adding Tips #6
+Decisions made: Use SQLite for tracking; no cloud APIs
+Open questions: Whether to add spaced repetition
+```
+
+Update this file as the session progresses. Your AI sessions become stateful even though the AI is stateless.
+
+### 4. Trim the Fat
+Don't paste raw code dumps into prompts. Instead:
+- Paste only the function/section you're changing
+- Use comments like `# [rest of file unchanged]`
+- Ask for targeted edits, not full rewrites
+
+### 5. Watch for Drift
+If the AI's answers start contradicting earlier advice, it has likely lost that context. Signs of drift:
+- It recommends something it previously told you not to do
+- It forgets constraints you established
+- It asks questions you already answered
+
+When you spot drift, don't argue — just re-paste the relevant context.
+
+---
+
+## The Adversarial Test
+
+At the end of a long session, ask:
+
+> "What constraints did I give you at the start of this conversation?"
+
+If it can't answer accurately, your important context has slipped out of the window. This test also reveals which constraints are actually being followed vs. silently ignored.
+
+---
+
+## Key Takeaway
+
+The context window is not a bug — it's a tool you can work with. Treat every long AI session like a collaboration with someone who has a short-term memory limit. Brief them clearly at the start, summarise regularly, and verify they remember what matters. That discipline makes you a far more effective AI user than someone who just types and hopes.
