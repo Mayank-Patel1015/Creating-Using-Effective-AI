@@ -1,0 +1,67 @@
+# Get Sharper Answers by Giving the AI a Job Title
+
+Most people prompt AI the same way they'd Google something — a question, a keyword, a paste of text. The AI complies, but the response is shaped for no one in particular. Assigning a specific role before your actual question changes that: the model now filters its knowledge through a narrower, more useful lens.
+
+### Why It Works
+
+LLMs are trained on text written by many types of people — doctors, lawyers, engineers, marketers, critics. A role prompt tells the model *which* slice of that knowledge to activate. "Explain APIs" gets a textbook paragraph. "You are a senior backend engineer reviewing a junior dev's code" gets the explanation framed around the things that actually go wrong.
+
+### The Basic Pattern
+
+```
+You are a [specific role]. [Context about the situation]. [Your actual question].
+```
+
+Examples:
+
+| Role | Use case |
+|---|---|
+| `Skeptical investor with 20 years in SaaS` | Stress-test a business idea |
+| `Senior software engineer doing a code review` | Catch bugs and style issues |
+| `Newspaper editor at a fact-checking desk` | Identify unsupported claims in your writing |
+| `High school teacher explaining to a 15-year-old` | Simplify a technical concept |
+| `Devil's advocate` | Force the AI to argue the opposite of what you believe |
+| `Subject matter expert who disagrees with the consensus` | Surface minority viewpoints or overlooked risks |
+
+### Role Stacking
+
+You can combine roles to get multi-perspective responses in one shot:
+
+```
+You are both a UX designer and a security engineer. Review this login flow and flag
+concerns from each perspective separately.
+```
+
+This saves the round-trip of asking twice and forces the AI to surface tensions between goals (usability vs. security, speed vs. accuracy, etc.).
+
+### Anti-Patterns to Avoid
+
+**Sycophantic roles** — Avoid "You are a supportive mentor who encourages all ideas." This disables the disagreement and critique you actually want. The goal of role prompting is sharper thinking, not validation.
+
+**Vague authority** — "You are an expert" gives no useful filter. Expert in what? For whom? Be specific: "You are a data scientist at a startup with a tiny labelling budget."
+
+**Ignoring the role mid-conversation** — If you set a role and then ask something completely outside it, the model drifts. Re-anchor: "Staying in your role as a security engineer, what do you think about..."
+
+### Real-World Example
+
+**Without a role:**
+> "How should I structure my Python project?"
+
+Response: Generic folder layout. Fine, forgettable.
+
+**With a role:**
+> "You are a senior Python engineer who has inherited several unmaintainable codebases. You're reviewing a junior engineer's new project before it grows too large to fix. What structure would you insist on from day one, and what mistakes have you seen kill projects?"
+
+Response: Specific, opinionated, experience-shaped. It now tells you *why*, not just *what*.
+
+### Connecting to the Adversarial Network (Tip #1)
+
+Role-based prompting supercharges the adversarial workflow. Instead of feeding output from Model A into Model B generically, give Model B a role:
+
+```
+You are a domain expert who is skeptical of AI-generated advice.
+Another AI gave this recommendation: [paste].
+What is it getting wrong, what is it missing, and what would you do differently?
+```
+
+The role gives the critique a spine — it's no longer just "find problems" but "find problems *as someone with specific expertise and a specific skeptical stance*."
