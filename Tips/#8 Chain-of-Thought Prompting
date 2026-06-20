@@ -1,0 +1,75 @@
+# Think Out Loud: Chain-of-Thought Prompting
+
+## The Problem with Direct Answers
+
+When you ask AI a complex question and get an instant answer, something important is missing: the reasoning. An AI that jumps straight to a conclusion is one you can't audit. You don't know if it got lucky or if it actually worked through the logic.
+
+Chain-of-thought (CoT) prompting fixes this. You ask the AI to reason step by step before delivering a final answer. The reasoning becomes visible — and auditable.
+
+## The Core Pattern
+
+Instead of:
+> "What's the best marketing strategy for my new app?"
+
+Use:
+> "Before answering, think through this step by step: What's the best marketing strategy for my new app? Walk me through your reasoning."
+
+The second version forces the AI to show its work. You can catch flawed assumptions before they reach the conclusion.
+
+## Why It Works
+
+LLMs generate tokens sequentially. Each token is influenced by the tokens before it. When an AI writes out reasoning steps, those steps become context for the final answer — the AI is literally thinking better because it had to articulate the path.
+
+Studies by Google DeepMind and others have shown CoT prompting improves accuracy on math, logic, and multi-step reasoning tasks by 20–40%.
+
+## Trigger Phrases That Activate CoT
+
+Any of these will work:
+- "Think step by step."
+- "Walk me through your reasoning."
+- "Before answering, lay out your assumptions."
+- "Break this down into steps, then give me your conclusion."
+- "What are the intermediate steps to get from X to Y?"
+
+The key: ask for the process, not just the product.
+
+## Real-World Example
+
+**Prompt (direct):** "Should I use React or Vue for my project?"
+
+**Response (direct):** "I recommend React. It has a larger ecosystem."
+
+Now with CoT:
+
+**Prompt (CoT):** "I'm choosing between React and Vue for a side project. Before recommending one, walk me through the relevant trade-offs: team size, learning curve, ecosystem, and my likely use case (small app, solo developer, no prior JS framework experience)."
+
+**Response (CoT):**
+1. Team size: Solo developer means no coordination overhead — ecosystem matters less, learning curve matters more.
+2. Learning curve: Vue is generally considered easier for beginners; its single-file components are more explicit.
+3. Ecosystem: React has more libraries, but for a small app you won't need them.
+4. Long-term: React has more job market demand if career growth matters.
+
+**Recommendation:** Vue for getting started fast. React if you want the experience to be marketable.
+
+The second response is more trustworthy because you can see *why* it landed where it did.
+
+## The Self-Consistency Trick
+
+Ask the same CoT prompt 2–3 times and compare the reasoning paths. If they arrive at the same conclusion via different routes, you can trust it more. If they diverge, treat the question as genuinely ambiguous and dig deeper.
+
+> "Give me three different lines of reasoning for this question, then tell me which argument is strongest and why."
+
+## Anti-Patterns to Avoid
+
+- **Asking for reasoning after the fact** — "Explain why you said that" post-hoc rationalises the answer. Ask for reasoning *before* the conclusion.
+- **CoT for trivial questions** — "Think step by step: what's 2 + 2?" wastes tokens and adds no value. Use CoT for multi-step, ambiguous, or high-stakes problems.
+- **Accepting the first reasoning chain** — Apply the adversarial workflow from Tip #1: run the reasoning through a second model. Does it agree with the logic, not just the conclusion?
+
+## Integration With the Adversarial Network (Tip #1)
+
+The most powerful combination:
+1. Ask Model A to reason step by step (CoT).
+2. Copy the *reasoning chain* (not just the conclusion) into Model B.
+3. Ask Model B: "Critique each step in this reasoning. Where does the logic break down?"
+
+This turns two AI models into a peer review session. You get the benefits of CoT *and* adversarial verification.
