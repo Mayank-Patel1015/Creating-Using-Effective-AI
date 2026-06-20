@@ -1,0 +1,38 @@
+# TODO
+
+## Pending Human Decision
+
+- [ ] **Deploy to Hugging Face Spaces** — A step-by-step deployment guide and HF Spaces `README.md` (with required YAML frontmatter) have been created in `HuggingFace/README.md` (in PR #4). To complete deployment you need to:
+  1. Create a free account at https://huggingface.co/join
+  2. Create a new Space (Streamlit SDK)
+  3. Choose public or private visibility (see `HuggingFace/README.md` for tradeoffs)
+  4. Push the files from `App/` and `HuggingFace/README.md` to your Space repo
+
+- [ ] **Review and merge open PRs** — Six draft PRs contain all the completed work below. Review and merge when ready:
+  - PR #1: requirements.txt, .gitignore, Mistake Museum (mistakes.md)
+  - PR #2: Tuned system prompt, model selector sidebar, session export, Tips #3 & #4
+  - PR #3: Dependency progress chart, Tips #5 (AI as Rubber Duck), full feature set
+  - PR #4: Tips #6 (Context Window Management), HuggingFace deployment guide
+  - PR #5: Tips #7 (Role-Based Prompting)
+  - PR #6 (this PR): Tips #8 (Chain-of-Thought Prompting), this TODO.md
+
+## Completed (This Session)
+
+- [x] **Tips #8: Chain-of-Thought Prompting** — New tip covering step-by-step reasoning, CoT trigger phrases, the self-consistency trick, anti-patterns, and integration with the Adversarial Network workflow from Tip #1.
+- [x] **Updated TODO.md** — Full audit across all sessions; reflects all open PRs and the two items requiring human action.
+
+## Completed (Previous Sessions — in open PRs, not yet merged)
+
+- [x] **Create requirements.txt** — `App/requirements.txt` with `streamlit`, `ollama`, `wikipedia`, `pandas`. (PR #1)
+- [x] **Create .gitignore** — Excludes `__pycache__`, `*.db`, `.venv`, `.env`, `.DS_Store`. (PR #1)
+- [x] **Create Mistake Museum** — `App/mistakes.md` template for logging AI hallucinations per README Level 2 guidance. (PR #1)
+- [x] **Tune system prompt** — Added rules 5–7 to `App/App.py`: sycophancy resistance, pseudocode-only for code, challenge flawed premises. (PR #2 & #3)
+- [x] **Upgrade model support** — Sidebar dropdown to choose `phi3:mini`, `llama3`, `mistral`, `gemma:2b`. (PR #2 & #3)
+- [x] **Session export** — "Export as Markdown" download button in the sidebar. (PR #2 & #3)
+- [x] **Dependency progress chart** — `st.line_chart` plotting the AI-to-human word ratio over the last 50 sessions. (PR #3)
+- [x] **Tips #3: Prompt Chaining** — Decompose → draft → critique → refine loop. (PR #2 & #3)
+- [x] **Tips #4: Evaluating AI Output Quality** — SIFT test, red flags table, 4-step eval workflow. (PR #2 & #3)
+- [x] **Tips #5: AI as a Rubber Duck** — Narrating problems to AI to augment thinking rather than outsource it. (PR #3)
+- [x] **Tips #6: Context Window Management** — Context limits, summarise-before-forget, state file pattern, context drift detection, adversarial memory test. (PR #4)
+- [x] **HuggingFace deployment guide** — `HuggingFace/README.md` with YAML frontmatter, deployment walkthrough, local-vs-HF tradeoff table. (PR #4)
+- [x] **Tips #7: Role-Based Prompting** — Role assignment pattern, role stacking, anti-patterns, before/after example, integration with Tip #1. (PR #5)
