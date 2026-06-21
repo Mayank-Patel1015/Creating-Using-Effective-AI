@@ -1,0 +1,121 @@
+# Few-Shot Prompting: Teach by Example, Not Instruction
+
+Most people describe what they want. The fastest way to get it is to *show* the AI what they want.
+
+Few-shot prompting means placing one or more worked examples directly in your prompt before your real request. The AI pattern-matches against your examples and produces output in the same style, structure, and tone — without you having to write a style guide.
+
+---
+
+## Why It Works
+
+LLMs are trained to continue patterns. When you give examples, you are not "instructing" the model; you are demonstrating a pattern it is optimised to extend. This bypasses the ambiguity in natural language instructions ("make it professional" vs. two examples of professional tone that show exactly what you mean).
+
+---
+
+## The Core Pattern
+
+```
+Example 1:
+Input: [your example input]
+Output: [your example output]
+
+Example 2:
+Input: [your example input]
+Output: [your example output]
+
+Now do the same for:
+Input: [your actual request]
+Output:
+```
+
+The model completes the pattern.
+
+---
+
+## Real-World Examples
+
+### Classifying Customer Feedback
+
+**Zero-shot (vague):**
+> "Classify this customer feedback as positive, negative, or neutral."
+
+**Few-shot (precise):**
+```
+Example 1:
+Feedback: "The checkout was seamless and the product arrived early."
+Label: Positive
+
+Example 2:
+Feedback: "The app crashed twice and support never replied."
+Label: Negative
+
+Example 3:
+Feedback: "It arrived. Works as described."
+Label: Neutral
+
+Now classify:
+Feedback: "Decent quality but the packaging was completely destroyed."
+Label:
+```
+
+The few-shot version produces consistent labels every time, not whatever "positive" happened to mean to the model that day.
+
+---
+
+### Rewriting in Your Voice
+
+```
+Original: "We are pleased to inform you that your application has been received."
+Rewrite:  "Got your application — we'll be in touch."
+
+Original: "Please be advised that the meeting has been rescheduled to Thursday."
+Rewrite:  "Heads up: the meeting moved to Thursday."
+
+Original: "We regret to inform you that the item is currently out of stock."
+Rewrite:
+```
+
+Two examples lock in the tone (direct, short, informal) better than three paragraphs of instructions.
+
+---
+
+## Zero-Shot vs. One-Shot vs. Few-Shot
+
+| # of Examples | Use When |
+|---|---|
+| Zero-shot | Task is unambiguous (translation, summarisation) |
+| One-shot | You have one strong example of the desired output |
+| Few-shot (2–5) | Style/format/tone matters and you want it locked in |
+| Many-shot (5+) | Complex classification or rare output structure — rarely needed |
+
+More is not always better. After ~5 examples, returns diminish and you eat into your context window.
+
+---
+
+## Anti-Patterns
+
+**Inconsistent examples** — If your examples contradict each other, the model averages them into mush. All examples must follow the same pattern.
+
+**Examples that are too long** — The examples should be proportional to the task. For a one-sentence output, your examples should have one-sentence outputs. Don't give paragraph-length examples for tweet-length tasks.
+
+**Skipping the Output label** — Always end your prompt with the label (`Output:`, `Label:`, `Rewrite:`) and leave it blank. This signals exactly where you want the completion to start.
+
+**Using examples to inject opinion** — If you feed the model only five-star review examples and ask it to "classify" a new review, it will skew positive. Examples shape the model's reference frame — use that power honestly.
+
+---
+
+## Integration with the Adversarial Network (Tip #1)
+
+Few-shot prompting pairs naturally with the adversarial workflow:
+
+1. Ask Model A to produce 2–3 examples of the output you want.
+2. Paste those examples as the few-shot prefix into Model B.
+3. Model B now matches the pattern established by Model A's examples.
+
+This outsources example-crafting to the AI and uses the second model's different training to catch style drift or inconsistencies in the examples before you commit to them.
+
+---
+
+## Takeaway
+
+Describing what you want relies on your ability to articulate it — which is hard. Showing what you want relies on you having one good example — which is almost always easier. When output quality matters, reach for examples before instructions.
