@@ -1,0 +1,123 @@
+# Tip #11: Structured Output Prompting
+
+Getting AI to return reliably formatted, parseable output — JSON, tables, numbered lists, or custom schemas — instead of free-form prose.
+
+---
+
+## The Problem with Unstructured Responses
+
+By default, AI models answer conversationally. That's great for dialogue, but breaks any downstream step that needs to:
+- Parse the output programmatically
+- Feed the result into another prompt (Tip #3: Prompt Chaining)
+- Compare two AI answers side-by-side (Tip #1: Adversarial Network)
+- Store data in a spreadsheet or database
+
+When you need a structured result, asking conversationally and hoping for the best is the wrong move.
+
+---
+
+## The Core Pattern
+
+Tell the model **exactly** what format you want, and give an example of the schema.
+
+**Unstructured ask (fragile):**
+> "What are the pros and cons of remote work?"
+
+The model might return two paragraphs, or a mixed list, or a table — unpredictable.
+
+**Structured ask (reliable):**
+> "Return a JSON object with exactly two keys: `pros` (an array of strings) and `cons` (an array of strings). No extra commentary. Example schema: `{\"pros\": [...], \"cons\": [...]}`"
+
+Now the output is parseable by any script, importable into a spreadsheet, and passable directly into the next prompt.
+
+---
+
+## Format Options by Use Case
+
+| You need... | Ask for... | Example instruction |
+|---|---|---|
+| A comparison | Markdown table | "Return a markdown table with columns: Option, Pros, Cons, Verdict" |
+| Extracted data | JSON | "Return JSON: `{\"name\": \"\", \"date\": \"\", \"amount\": 0}`" |
+| Step-by-step plan | Numbered list | "Return a numbered list only. No headers, no explanations." |
+| Yes/No decision | Single word + reason | "Answer YES or NO on line 1. One-sentence reason on line 2. Nothing else." |
+| Code only | Fenced code block | "Return only the function inside a Python code block. No explanation before or after." |
+
+---
+
+## The 3-Part Structure Command
+
+Reliable structured output prompts have three parts:
+
+1. **Schema** — the exact format (JSON keys, table columns, list depth)
+2. **Example** — one concrete instance so the model can't guess
+3. **Constraint** — what NOT to include ("no commentary", "no headers", "nothing outside the JSON")
+
+**Template:**
+```
+[Your actual question here]
+
+Return your answer as [FORMAT].
+Schema: [exact keys / columns / structure]
+Example: [one small example]
+Do not include [commentary / headers / anything outside the format].
+```
+
+---
+
+## Real-World Example: Evaluating AI Tips
+
+**Prompt:**
+> Read the following tip summary and rate it on three dimensions. Return JSON only.
+>
+> Tip summary: "Use AI adversarially by feeding one model's output to another."
+>
+> Schema: `{"clarity": 1-5, "actionability": 1-5, "novelty": 1-5, "one_line_critique": ""}`
+> Example: `{"clarity": 4, "actionability": 5, "novelty": 3, "one_line_critique": "Clear but could use a worked example."}`
+> Do not include anything outside the JSON object.
+
+This pairs directly with Tip #4 (Evaluating AI Output Quality) — now the evaluation is machine-readable, not just conversational.
+
+---
+
+## Combining with the Adversarial Network (Tip #1)
+
+Structured output makes adversarial comparison objective:
+
+1. Ask Model A the question → structured JSON response
+2. Paste Model A's JSON into Model B with: *"Critique this JSON response. Return JSON: `{\"flaws\": [], \"missing_fields\": [], \"better_value\": {\"key\": \"...\", \"improvement\": \"...\"}}`"*
+3. You now have a machine-readable diff of two models' perspectives, not two walls of text.
+
+---
+
+## Anti-Patterns
+
+**1. Asking for structure without an example**
+> "Give me a JSON response."
+
+The model will invent its own schema. Define the keys explicitly.
+
+**2. Mixing prose instructions with format constraints**
+If the prompt has a long narrative before the format instruction, models often ignore the format. Put the format instruction first or clearly separated.
+
+**3. Asking for nested structures without a full example**
+Nested JSON (objects inside arrays inside objects) confuses models. Show the full nesting in your example, not just the top level.
+
+**4. Forgetting to say "nothing else"**
+Without an explicit "no commentary" constraint, models preface JSON with "Here is the JSON you requested:" — which breaks a JSON parser immediately. Always add the constraint.
+
+**5. Not validating the output**
+Even with perfect instructions, models occasionally slip. If you're parsing programmatically, wrap in a try/except and re-prompt with the error on failure.
+
+---
+
+## Quick-Start Prompt
+
+Copy this template and fill in the blanks:
+
+```
+[YOUR QUESTION]
+
+Return your answer as JSON only. No commentary before or after.
+Schema: {"key1": "type", "key2": ["type"], "key3": 0}
+Example: {"key1": "example value", "key2": ["item1", "item2"], "key3": 42}
+```
