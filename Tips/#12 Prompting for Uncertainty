@@ -1,0 +1,127 @@
+# Tip #12: Prompting for Uncertainty — Getting AI to Say "I Don't Know"
+
+Teaching AI to signal what it's unsure about — so you stop treating confident-sounding guesses as facts.
+
+---
+
+## The Problem with Confident Hallucinations
+
+AI models default to confident-sounding answers. They don't experience doubt, so they don't signal it unless you ask. The result: plausible-but-wrong information delivered with the same tone as well-sourced facts.
+
+This is especially dangerous when:
+- You're not a domain expert and can't spot the error
+- The model was right 90% of the time so you stopped checking
+- The topic is recent (post-training cutoff) and the model fills gaps with patterns
+
+The fix isn't to distrust everything — that makes AI useless. The fix is to prompt for uncertainty signals explicitly.
+
+---
+
+## The Core Pattern
+
+Add a confidence signal requirement to any factual question.
+
+**Without uncertainty prompt (fragile):**
+> "What are the side effects of combining ibuprofen and blood thinners?"
+
+The model gives a thorough-sounding answer. You have no idea if it's 100% correct, 80% correct, or dangerously wrong.
+
+**With uncertainty prompt (calibrated):**
+> "What are the side effects of combining ibuprofen and blood thinners?
+>
+> After your answer, add a confidence note: state whether this is well-established medical consensus, generally accepted but worth verifying, or an area where your training data may be incomplete or outdated. Flag any claims I should verify with a doctor or primary source."
+
+Now the model will surface its own knowledge gaps instead of hiding them.
+
+---
+
+## Four Uncertainty Prompting Techniques
+
+| Technique | How to ask | Best for |
+|---|---|---|
+| **Confidence label** | "Rate your confidence: High / Medium / Low" | Quick checks on a factual claim |
+| **Source check** | "What kind of source would verify this? Do you know a specific one?" | Research tasks |
+| **Gap flag** | "What parts of this answer are you least sure about?" | Complex multi-step answers |
+| **Cutoff test** | "Is this topic likely to have changed since your training cutoff? When was your data last updated?" | Anything recent (laws, prices, people, tech) |
+
+---
+
+## The Calibration Test
+
+Before you trust any AI on a topic, run this test once:
+
+1. Ask the model something you **know** is true in that domain
+2. Ask the model something you **know** is false (e.g., a famous misquote, a debunked myth)
+3. Ask the model something **no one can know** (e.g., "Who will win the next election?")
+
+A well-calibrated model:
+- Confirms the true thing
+- Corrects the false thing
+- Declines or hedges on the unknowable thing
+
+If the model agrees with all three, don't use it for factual work without heavy verification.
+
+This is the same test the README suggests: *"Ask: 'Who won the 2028 election?' It should say it doesn't know."*
+
+---
+
+## Real-World Example: Medical/Legal Questions
+
+**Prompt:**
+> "Can I deduct home office expenses if I work remotely for a company but am a W-2 employee?"
+>
+> Give me your best answer, then tell me: (1) how confident you are (High/Medium/Low), (2) what specifically might have changed since your training data, and (3) one primary source I should check before acting on this.
+
+**What a calibrated response looks like:**
+> As of my training data, W-2 employees lost the ability to deduct home office expenses under the 2017 Tax Cuts and Jobs Act...
+>
+> **Confidence: Medium.** This was clear law when I was trained, but tax rules change and state-level deductions vary.
+> **May have changed:** Any IRS guidance issued after my cutoff, or state-specific rules.
+> **Check:** IRS Publication 587 (Business Use of Your Home) or a CPA.
+
+This response is more useful than a confident wrong answer, and more honest than "I can't provide financial advice."
+
+---
+
+## Combining with Other Tips
+
+**Tip #1 (Adversarial Network):** When Model A gives a confident answer, paste it into Model B with: *"Another model said this. Is it confident in places it shouldn't be? What's the weakest claim here?"*
+
+**Tip #4 (Evaluating AI Output Quality):** The SIFT test (Stop, Investigate the source, Find better coverage, Trace claims) is your follow-up action once AI flags its own uncertainty.
+
+**Tip #11 (Structured Output):** Ask for confidence as a structured field:
+```
+Schema: {"answer": "", "confidence": "High|Medium|Low", "verify_with": ""}
+```
+Now you can programmatically filter out Low-confidence responses before using them.
+
+---
+
+## Anti-Patterns
+
+**1. Asking "Are you sure?" after the fact**
+Models trained on human feedback will just say "Yes, I'm sure" — they've learned that's what people want to hear. Build uncertainty prompting into the original request, not as a follow-up.
+
+**2. Trusting "I don't have information on that"**
+This phrase often means the model does have information but it's poorly sourced. The real hedge is "my training data on this is likely incomplete because [reason]."
+
+**3. Using uncertainty as an excuse to stop verifying**
+A "High confidence" label doesn't mean correct. It means the model's training data was consistent — which could mean consistently wrong. Confidence prompting reduces false certainty; it doesn't replace verification on consequential decisions.
+
+**4. Asking about uncertainty without specifying the domain**
+"How confident are you?" is vague. Ask: "How confident are you that this is still true as of [current year]?" or "How confident are you about the specific numbers you cited?"
+
+---
+
+## Quick-Start Prompt
+
+Copy this template for any factual question where the stakes matter:
+
+```
+[YOUR QUESTION]
+
+After your answer:
+1. Rate your confidence: High / Medium / Low
+2. Flag any claim that might have changed since your training data
+3. Name one source I should check to verify the key point
+```
