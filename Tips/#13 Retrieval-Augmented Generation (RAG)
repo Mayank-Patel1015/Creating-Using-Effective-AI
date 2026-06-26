@@ -1,0 +1,133 @@
+# Tip #13: Retrieval-Augmented Generation (RAG) — Grounding AI in Your Own Documents
+
+Stop relying on what the model memorised at training time. Feed it the exact documents you need it to reason about.
+
+---
+
+## The Problem RAG Solves
+
+Every AI model has a knowledge cutoff and a context window. Neither helps when:
+- You need it to answer from *your* internal documents (policies, contracts, research notes)
+- The topic changed after the model was trained
+- The model doesn't know your codebase, product, or domain jargon
+
+Without RAG, the model either hallucinates an answer or tells you it doesn't know. With RAG, you hand it the exact source material first, then ask the question.
+
+The app you built already does a basic form of RAG: it calls Wikipedia before asking the model. That pattern — fetch → inject → ask — is the core loop.
+
+---
+
+## The Core Pattern
+
+```
+[DOCUMENT CONTENT]
+
+---
+
+Based only on the document above, answer this question:
+[YOUR QUESTION]
+
+If the document does not contain enough information to answer, say exactly what is missing rather than guessing.
+```
+
+The phrase "based only on the document above" is the key constraint. Without it, the model blends your document with its training data — and you lose the ability to trace where each claim came from.
+
+---
+
+## Three Levels of RAG
+
+| Level | How it works | When to use |
+|---|---|---|
+| **Manual paste** | Copy text into the prompt directly | 1–3 documents, quick one-off questions |
+| **App-level retrieval** | Code fetches a relevant chunk and prepends it (like the Wikipedia call in `App.py`) | Repeated queries against the same source |
+| **Vector database** | Embed all documents; retrieve semantically similar chunks at query time | Large corpora — more than fits in a context window |
+
+Start at Level 1. Move to Level 2 when you're doing the same lookup repeatedly. Level 3 is for when your document set is large enough that you can't read it all yourself.
+
+---
+
+## Real-World Example: Querying a Policy Document
+
+You have a 12-page company travel policy PDF. You want to know if client dinners are reimbursable.
+
+**Without RAG (fragile):**
+> "Is client entertainment reimbursable under a typical corporate travel policy?"
+
+The model answers from generic knowledge. Your actual policy may differ.
+
+**With RAG (grounded):**
+> [paste the relevant section of the policy]
+>
+> Based only on the policy text above, is a client dinner reimbursable? Quote the specific clause that applies. If the answer depends on something not stated in this excerpt, tell me what additional policy text I need.
+
+Now the answer is traceable to a specific clause, and gaps in coverage are surfaced rather than papered over.
+
+---
+
+## Adding RAG to the Existing App
+
+The Wikipedia call in `App.py` is already RAG. To extend it to your own documents, replace the `get_wiki()` call with a function that reads from a local file:
+
+```python
+def get_context_from_file(filepath, query):
+    with open(filepath, 'r') as f:
+        content = f.read()
+    # Simple approach: return the whole file (works for short documents)
+    return content[:3000]  # stay within context budget
+
+# Then in the prompt construction:
+doc_context = get_context_from_file('my_document.txt', prompt)
+full_prompt = f"Document context:\n{doc_context}\n\nUser question: {prompt}\n\nAnswer based only on the document above."
+```
+
+For longer documents, split into chunks and return only the section most similar to the query — that's the vector-search step, which tools like `chromadb` or `faiss` handle.
+
+---
+
+## Combining with Other Tips
+
+**Tip #4 (Evaluating AI Output Quality):** RAG makes evaluation easier — you can check every claim against the source document. A claim not in the source is a fabrication.
+
+**Tip #11 (Structured Output):** Ask the model to return both the answer and the quote it's based on:
+```
+Schema: {"answer": "", "source_quote": "", "confidence": "High|Medium|Low"}
+```
+`source_quote` being empty is a red flag — it means the model answered from memory, not the document.
+
+**Tip #12 (Prompting for Uncertainty):** Add: *"If the document is silent on any part of my question, say so explicitly rather than inferring."* RAG and uncertainty prompting together eliminate most hallucination risk on document-specific questions.
+
+**Tip #1 (Adversarial Network):** After getting a RAG-grounded answer from Model A, ask Model B: *"Here is a document and an answer derived from it. Does the answer accurately reflect the document, or does it overstate what the document actually says?"*
+
+---
+
+## Anti-Patterns
+
+**1. Pasting the document but not constraining to it**
+Saying "here is a document, what do you think?" lets the model blend the document with its training data. Always add "based only on the text above" or "do not use any knowledge outside this document."
+
+**2. Assuming the model read all of it**
+Large documents get truncated or the model attends more to the beginning and end. For critical questions, paste only the relevant section, not the whole document.
+
+**3. Using RAG as a substitute for reading the document yourself**
+RAG finds information; it doesn't guarantee the document is correct. If the source document is wrong, the model's answer will be confidently wrong too. Garbage in, garbage out.
+
+**4. Not citing which chunk answered the question**
+When you build a multi-document RAG system, always log which document and which chunk generated each answer. Without that, you can't audit errors or trust the output in high-stakes situations.
+
+---
+
+## Quick-Start Template
+
+```
+DOCUMENT:
+[paste your source text here]
+
+---
+
+Instructions: Answer the question below using ONLY the document above.
+- Quote the specific sentence or clause that supports your answer.
+- If the document does not answer the question, say: "The document does not address this."
+- Do not use any knowledge outside the document.
+
+QUESTION: [your question here]
+```
