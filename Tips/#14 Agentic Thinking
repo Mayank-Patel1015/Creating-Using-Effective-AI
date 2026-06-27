@@ -1,0 +1,155 @@
+# Tip #14: Agentic Thinking — Designing Multi-Step AI Workflows
+
+Stop treating AI as a single question-answer machine. Design it as a pipeline where each step's output feeds the next.
+
+---
+
+## The Problem with One-Shot Prompts
+
+A single prompt can only do so much. When a task is complex — research a topic, write and review a document, debug code — one prompt produces one pass. Errors in that pass propagate to the final output with no checkpoint.
+
+Agentic thinking breaks a task into discrete steps, each with its own prompt, where:
+- Each step has a clear, verifiable output
+- Later steps can inspect and correct earlier ones
+- You stay in the loop at decision points
+
+This is not about writing AI software agents. It is about *thinking* like a workflow designer when you prompt.
+
+---
+
+## The Core Pattern: Plan → Execute → Verify
+
+```
+Step 1 — Plan
+Prompt: "Break this task into 3–5 discrete steps. Each step must have one clear output I can verify."
+
+Step 2 — Execute each step separately
+Prompt: "Execute Step 1 only: [step description]. Output: [expected format]."
+
+Step 3 — Verify before moving on
+Prompt: "Here is the output of Step 1: [output]. Does it meet these criteria: [criteria]? If not, identify the specific gap."
+
+Step 4 — Feed verified output into the next step
+Prompt: "Given this verified output: [output], now execute Step 2..."
+```
+
+The key constraint: **never pass unverified output from one step to the next.** A wrong premise that survives Step 1 corrupts everything downstream.
+
+---
+
+## Real-World Example: Writing a Technical Blog Post
+
+**One-shot approach (fragile):**
+> "Write a 1000-word blog post explaining RAG for beginners."
+
+The model writes 1000 words. You don't know if the technical claims are accurate, the structure is logical, or the tone matches your audience — until you read the whole thing.
+
+**Agentic approach (auditable):**
+
+*Step 1 — Outline:*
+> "Create a 5-section outline for a beginner blog post on RAG. For each section, state: what the reader will learn, and what question they should be able to answer after reading it."
+
+*Verify:* Do the sections build logically? Does Section 4 depend on something not established in Section 3?
+
+*Step 2 — Draft Section 1 only:*
+> "Draft Section 1 of this outline: [paste Section 1 only]. Audience: developers who know Python but have never used a vector database. Max 200 words."
+
+*Verify:* Is it under 200 words? Does it assume knowledge the audience won't have?
+
+*Step 3 — Fact check:*
+> "List every factual claim in this section. For each, rate your confidence: High / Medium / Low. Flag any claim you'd want me to verify externally."
+
+*Continue for each section.*
+
+The agentic approach takes longer per section but produces a result you can trace, correct, and trust.
+
+---
+
+## The Verification Step Is Not Optional
+
+The most common mistake in multi-step AI work is skipping verification between steps. Reasons people skip it:
+- "The output looks fine."
+- "I'll catch errors at the end."
+- "It slows me down."
+
+What actually happens: a plausible-but-wrong output from Step 2 gets built on in Step 3, Step 4, and Step 5. By the time you catch the error, repairing it means rerunning from Step 2. Verifying at each step is faster than reworking from the middle.
+
+Verification prompt template:
+```
+Here is the output of [Step N]:
+
+[output]
+
+Criteria it must meet:
+1. [criterion]
+2. [criterion]
+3. [criterion]
+
+For each criterion, state: MET or UNMET, and explain why in one sentence.
+If any criterion is UNMET, state what must be corrected before I proceed.
+```
+
+---
+
+## When to Stay in the Loop vs. When to Chain Steps
+
+Not every decision needs your review. Use this rule:
+
+| Situation | Stay in the loop |
+|---|---|
+| The next step depends on a judgment call (tone, audience, strategy) | Yes |
+| The output could have been wrong in a non-obvious way | Yes |
+| The step is purely mechanical (format conversion, translation, summarisation of clearly-defined text) | No — let it chain |
+| The output feeds a high-stakes downstream action (publishing, sending, deploying) | Always yes |
+
+For the app you built: if you add a multi-step research workflow, checkpoint before the final answer is shown to the user. If Step 2 gets the context wrong, the user sees a confidently-wrong answer with no indication of where it came from.
+
+---
+
+## Combining with Other Tips
+
+**Tip #11 (Structured Output):** Force each step to output a defined schema. This makes verification automatic — if the schema is populated correctly, the output is machine-checkable, not just eyeball-checkable.
+
+**Tip #12 (Prompting for Uncertainty):** Add a confidence score to each step's output. A step that returns Low confidence on a claim is a signal to verify before proceeding.
+
+**Tip #13 (RAG):** The fetch → inject → ask loop in RAG is itself a two-step agentic workflow. Extend it: fetch → verify the chunk is relevant → inject → ask → verify the answer cites the chunk.
+
+**Tip #1 (Adversarial Network):** At the verify step, run the output through a second model prompted to find flaws: *"Here is the output of Step 2. What is the most likely mistake in this output? If you can't find one, say so."*
+
+---
+
+## Anti-Patterns
+
+**1. Putting the whole task in one prompt and calling it "agentic"**
+Breaking a task into steps inside a single prompt is better than one monolithic prompt, but it is not agentic. A real agentic workflow verifies each output before the next step runs. Steps inside one prompt cannot be independently verified.
+
+**2. Designing steps that are too small**
+If each step takes 2 words to verify, you've added overhead without value. A step should produce something you genuinely need to inspect — a decision, a claim, a structured artifact.
+
+**3. Accepting the first plan without critiquing it**
+Step 1 (planning) is the most important to verify. A flawed plan produces flawed execution at every subsequent step. Before executing, ask: *"What could go wrong with this plan? What step is most likely to fail?"*
+
+**4. Ignoring the state between steps**
+When you run steps in separate prompts (across a session), the model doesn't remember Step 1 when you're doing Step 3. Always paste the relevant prior output into each new prompt. Assume the model starts fresh every time.
+
+---
+
+## Quick-Start Template
+
+```
+I have this task: [describe task]
+
+Step 1 — Create a plan:
+Break this into 3–5 steps. For each step, state:
+- What it produces (output)
+- What I need to check before moving to the next step (verification criterion)
+- Whether I need to make a decision at this step (yes/no)
+
+Format:
+Step [N]: [name]
+Output: [what it produces]
+Verify: [what to check]
+Decision required: yes/no
+```
+
+Once you have the plan, execute each step with its own prompt and run the verification criterion before pasting the output into the next step.
