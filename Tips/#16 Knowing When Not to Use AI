@@ -1,0 +1,116 @@
+# Knowing When Not to Use AI
+
+The most underrated AI skill is recognising the moments when you should close the chat window and think for yourself.
+
+AI tools are powerful, but they are not always the right tool. Reaching for AI by reflex — before you have tried to think — builds the exact dependency this project is designed to prevent.
+
+---
+
+## The Cost of Over-Reliance
+
+Every time you outsource thinking to AI, you:
+
+- Miss the chance to strengthen your own reasoning
+- Lose the ability to spot when the AI is wrong (you need domain knowledge to audit an answer)
+- Produce work that converges toward the average (AI outputs reflect the mean of its training data, not your distinctive perspective)
+- Accumulate hidden errors — AI is confident even when wrong, and you may not notice until it is too late
+
+The Dependency Meter in the AI Literacy Coach app tracks your AI-to-human word ratio precisely because this cost is real.
+
+---
+
+## Four Signals That AI Is the Wrong Tool Right Now
+
+### 1. You Cannot Evaluate the Answer
+If you lack the background to judge whether an output is correct, getting an AI answer gives you false confidence, not real knowledge.
+
+**Instead**: Build baseline understanding first. Use AI later to go deeper, not to skip the foundation.
+
+> Example: Do not ask AI to diagnose a medical symptom if you have no anatomy background. You cannot tell a plausible hallucination from an accurate answer.
+
+---
+
+### 2. The Value Is in the Struggle
+Some tasks build skills or insight specifically because they are hard. The difficulty is the point.
+
+**Instead**: Do the work. Ask AI to review your output afterward, not to generate the first draft.
+
+> Examples: Writing your first draft of an essay, working through a maths problem, learning a new programming concept, practising a language, composing an argument you will need to defend.
+
+---
+
+### 3. The Stakes Are High and Unverifiable
+For decisions with serious consequences — legal, medical, financial, safety-critical — AI output cannot be the final word. You must verify through authoritative sources.
+
+**Instead**: Use AI to help you form questions, understand terminology, or summarise context. Then take those questions to a qualified expert.
+
+> Red flag: "The AI said it was fine." is not a defence when something goes wrong.
+
+---
+
+### 4. You Need to Own the Idea
+If the output needs to reflect your genuine thinking — a creative brief, a strategic decision, a personal letter, your professional opinion — an AI draft is not your voice. Editing AI prose is not the same as writing.
+
+**Instead**: Sketch the idea yourself first. Use AI to stress-test, expand, or polish — not to originate.
+
+---
+
+## The Pause Test
+
+Before opening an AI chat, ask yourself one question:
+
+> **"What is my best attempt at this, right now, without AI?"**
+
+Spend two minutes on it. Then decide whether AI actually improves your output, or just saves you the effort of thinking.
+
+If your two-minute answer is good enough: stop there.
+If AI genuinely helps you go further: use it as a tool, not a replacement.
+
+---
+
+## A Decision Table
+
+| Situation | Recommended Action |
+|---|---|
+| Factual lookup (verifiable, low stakes) | AI is fine — verify the source |
+| First draft of creative/strategic work | Write yours first, then use AI to critique |
+| Skill you are actively learning | Do it yourself; ask AI to review your attempt |
+| High-stakes decision (medical, legal, financial) | Use AI to form questions; consult an expert |
+| Summarising a long document you wrote | AI is fine — you can audit the output |
+| Forming an opinion you will defend | Form it yourself; use AI as a devil's advocate |
+| Debugging code you understand | AI is fine — you can read the fix |
+| Debugging code in a language you do not know | Understand the language first |
+
+---
+
+## Adversarial Pairing
+
+This tip pairs with:
+
+- **Tip #2 (Have AI Think)** — When you do use AI, make it argue against you, not for you.
+- **Tip #4 (Evaluating AI Output Quality)** — When you cannot evaluate the answer, that is a sign AI is the wrong tool.
+- **Tip #5 (AI as a Rubber Duck)** — Narrate the problem to AI to sharpen your own thinking, rather than receiving a ready-made answer.
+- **Tip #12 (Prompting for Uncertainty)** — Ask AI to flag what it does not know, so you can identify the gaps that require human verification.
+
+---
+
+## Anti-Patterns
+
+- **The reflex reach**: Opening AI chat before spending even 30 seconds thinking yourself.
+- **The sycophancy trap**: Using AI to validate ideas you have already decided on.
+- **The fluency illusion**: Assuming a well-written AI response is a correct one.
+- **The skill bypass**: Using AI to complete a task that was supposed to teach you something.
+- **The false security**: Believing "AI checked it" means the same as "a qualified person reviewed it".
+
+---
+
+## Quick-Start Check
+
+Next time you reach for AI, pause and answer:
+
+1. Can I evaluate this output if it is wrong?
+2. Is the struggle part of the point?
+3. Could a mistake here cause serious harm?
+4. Does this need to be genuinely mine?
+
+If you answered **yes** to any of these: think first, use AI as a reviewer second.
